@@ -1,0 +1,21 @@
+{
+  "marketplaces": [
+    {"code": "ozon", "name": "Ozon"},
+    {"code": "wb", "name": "Wildberries"}
+  ],
+  "purchases": [
+    {"date": "2026-12-01", "product": "Товар А", "qty": 1, "unit_cost": 800},
+    {"date": "2026-12-03", "product": "Товар А", "qty": 3, "unit_cost": 1000},
+    {"date": "2026-12-04", "product": "Товар Б", "qty": 5, "unit_cost": 600}
+  ],
+  "listings": [
+    {"marketplace": "ozon", "external_id": "148201", "product": "Товар А"},
+    {"marketplace": "ozon", "external_id": "148202", "product": "Товар Б"},
+    {"marketplace": "wb", "external_id": "90055501", "product": "Товар А"}
+  ],
+  "sales": [
+    {"date": "2026-12-05", "marketplace": "ozon", "product": "Товар А", "qty": 2, "unit_price": 1500, "commission": 300, "logistics": 100, "ads": 150, "external_id": "OZ-0001:148201"},
+    {"date": "2026-12-06", "marketplace": "wb", "product": "Товар А", "qty": 1, "unit_price": 1500, "commission": 150, "logistics": 50, "ads": 100, "external_id": "WB-7001"},
+    {"date": "2026-12-07", "marketplace": "ozon", "product": "Товар Б", "qty": 2, "unit_price": 1200, "commission": 240, "logistics": 120, "ads": 80, "external_id": "OZ-0002:148202"}
+  ]
+}

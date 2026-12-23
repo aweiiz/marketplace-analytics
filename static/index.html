@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Управленческая аналитика</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+  <h1>Управленческая аналитика</h1>
+  <div class="actions">
+    <button class="btn" id="sync">Загрузить из Ozon и WB</button>
+    <button class="btn" data-open="purchase">Добавить поступление</button>
+    <button class="btn primary" data-open="sale">Добавить продажу</button>
+  </div>
+</header>
+
+<form class="filters" id="filters" aria-label="Фильтры">
+  <div class="seg" role="group" aria-label="Период">
+    <button type="button" data-preset="all">Всё время</button>
+    <button type="button" data-preset="month">Этот месяц</button>
+    <button type="button" data-preset="week">7 дней</button>
+  </div>
+  <label>с <input type="date" name="date_from"></label>
+  <label>по <input type="date" name="date_to"></label>
+  <label>Товар <select name="product_id"></select></label>
+  <label>Площадка <select name="marketplace"></select></label>
+</form>
+
+<main id="main" aria-live="polite"><p class="empty">Загружаем данные…</p></main>
+
+<footer>
+  <span id="resetBox"><button class="link" id="reset">Вернуть данные из задания</button></span>
+</footer>
+
+<dialog id="detail" class="drawer" aria-labelledby="detailTitle"></dialog>
+
+<dialog id="purchase" class="modal" aria-labelledby="pTitle">
+  <form data-url="/api/purchases">
+    <h2 id="pTitle">Новое поступление</h2>
+    <label>Дата<input type="date" name="date" required></label>
+    <label>Товар<input name="product" list="productList" required maxlength="120" autocomplete="off" placeholder="Выберите или введите новый"></label>
+    <div class="pair">
+      <label>Количество, шт.<input type="number" name="qty" min="1" step="1" required></label>
+      <label>Цена закупки за шт., ₽<input type="number" name="unit_cost" min="0.01" step="0.01" required></label>
+    </div>
+    <p class="error" role="alert"></p>
+    <div class="actions"><button type="button" class="btn" data-close>Отмена</button><button class="btn primary">Добавить поступление</button></div>
+  </form>
+</dialog>
+<datalist id="productList"></datalist>
+
+<dialog id="sale" class="modal" aria-labelledby="sTitle">
+  <form data-url="/api/sales">
+    <h2 id="sTitle">Новая продажа</h2>
+    <div class="pair">
+      <label>Дата<input type="date" name="date" required></label>
+      <label>Площадка<select name="marketplace" required></select></label>
+    </div>
+    <label>Товар<select name="product" required></select></label>
+    <div class="pair">
+      <label>Количество, шт.<input type="number" name="qty" min="1" step="1" required></label>
+      <label>Цена за шт., ₽<input type="number" name="unit_price" min="0.01" step="0.01" required></label>
+    </div>
+    <fieldset><legend>Расходы на всю продажу, ₽</legend>
+      <label>Комиссия<input type="number" name="commission" min="0" step="0.01" value="0" required></label>
+      <label>Логистика<input type="number" name="logistics" min="0" step="0.01" value="0" required></label>
+      <label>Реклама<input type="number" name="ads" min="0" step="0.01" value="0" required></label>
+    </fieldset>
+    <p class="error" role="alert"></p>
+    <div class="actions"><button type="button" class="btn" data-close>Отмена</button><button class="btn primary">Добавить продажу</button></div>
+  </form>
+</dialog>
+
+<dialog id="return" class="modal" aria-labelledby="rTitle">
+  <form data-url="/api/returns">
+    <h2 id="rTitle">Возврат</h2>
+    <p class="note" id="returnSale"></p>
+    <input type="hidden" name="sale_id">
+    <div class="pair">
+      <label>Дата возврата<input type="date" name="date" required></label>
+      <label>Количество, шт.<input type="number" name="qty" min="1" step="1" required></label>
+    </div>
+    <label>Состояние<select name="resellable"><option value="true">Годен, вернулся на склад</option><option value="false">Брак, списан</option></select></label>
+    <div class="pair">
+      <label>Возврат комиссии, ₽<input type="number" name="commission_refund" min="0" step="0.01" value="0" required></label>
+      <label>Обратная логистика, ₽<input type="number" name="logistics" min="0" step="0.01" value="0" required></label>
+    </div>
+    <p class="error" role="alert"></p>
+    <div class="actions"><button type="button" class="btn" data-close>Отмена</button><button class="btn primary">Оформить возврат</button></div>
+  </form>
+</dialog>
+
+<div id="toast" role="status"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

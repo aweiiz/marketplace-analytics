@@ -1,0 +1,12 @@
+services:
+  app:
+    build: .
+    image: marketplace-analytics:1.0
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - data:/data
+    restart: unless-stopped
+
+volumes:
+  data:

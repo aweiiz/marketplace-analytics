@@ -1,0 +1,64 @@
+{
+  "postings": [
+    {
+      "posting_number": "OZ-0001",
+      "date": "2026-12-05T10:00:00Z",
+      "products": [
+        {
+          "sku": 148201,
+          "quantity": 2,
+          "price": "1500.00",
+          "commission": "360.00",
+          "services": {
+            "delivery": "100.00",
+            "promotion": "150.00"
+          }
+        }
+      ]
+    },
+    {
+      "posting_number": "OZ-0002",
+      "date": "2026-12-07T10:00:00Z",
+      "products": [
+        {
+          "sku": 148202,
+          "quantity": 2,
+          "price": "1200.00",
+          "commission": "240.00",
+          "services": {
+            "delivery": "120.00",
+            "promotion": "80.00"
+          }
+        }
+      ]
+    },
+    {
+      "posting_number": "OZ-0003",
+      "date": "2026-12-08T10:00:00Z",
+      "products": [
+        {
+          "sku": 148202,
+          "quantity": 1,
+          "price": "1200.00",
+          "commission": "120.00",
+          "services": {
+            "delivery": "60.00",
+            "promotion": "40.00"
+          }
+        }
+      ]
+    }
+  ],
+  "returns": [
+    {
+      "return_id": "OZR-31",
+      "posting_number": "OZ-0001",
+      "sku": 148201,
+      "returned_at": "2026-12-10T12:00:00Z",
+      "quantity": 1,
+      "condition": "good",
+      "commission_refund": "180.00",
+      "return_delivery": "50.00"
+    }
+  ]
+}

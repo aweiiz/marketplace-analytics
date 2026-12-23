@@ -1,0 +1,39 @@
+[
+  {
+    "rrdId": 50001,
+    "srid": "WB-7001",
+    "docTypeName": "Продажа",
+    "saleDt": "2026-12-06",
+    "nmId": 90055501,
+    "quantity": 1,
+    "retailPrice": "1500.00",
+    "commission": "150.00",
+    "deliveryRub": "50.00",
+    "adv": "100.00"
+  },
+  {
+    "rrdId": 50002,
+    "srid": "WB-7002",
+    "docTypeName": "Продажа",
+    "saleDt": "2026-12-09",
+    "nmId": 90055502,
+    "quantity": 1,
+    "retailPrice": "1300.00",
+    "commission": "130.00",
+    "deliveryRub": "70.00",
+    "adv": "0.00"
+  },
+  {
+    "rrdId": 50003,
+    "srid": "WB-7001",
+    "docTypeName": "Возврат",
+    "saleDt": "2026-12-11",
+    "nmId": 90055501,
+    "quantity": 1,
+    "retailPrice": "1500.00",
+    "commission": "150.00",
+    "deliveryRub": "50.00",
+    "adv": "0.00",
+    "isDefect": true
+  }
+]
